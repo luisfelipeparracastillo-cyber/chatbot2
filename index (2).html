@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CanineCare - Consola de Bienestar Canino</title>
+
+  <!-- Tailwind CSS para la maquetación moderna -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fuente Premium Inter para máxima legibilidad -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- GSAP para microinteracciones y transiciones -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#10B981',      /* Verde esmeralda */
+              secondary: '#0F2C59',    /* Azul marino profundo */
+              tertiary: '#F4F6F0',     /* Crema/oliva claro */
+              neutral: '#64748B',      /* Slate gray */
+              dark: '#081935',         /* Marina oscuro */
+              light: '#FFFFFF'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    /* Personalización refinada para la barra de desplazamiento */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F4F6F0;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Suavizado en la renderización de fuentes e iconos */
+    svg {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body class="bg-brand-tertiary text-brand-secondary h-full flex flex-col overflow-hidden">
+
+  <!-- Barra de Navegación Principal -->
+  <header class="w-full bg-brand-secondary border-b border-brand-dark/30 px-6 py-4 flex-none z-10 shadow-md">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-primary flex items-center justify-center text-brand-secondary shadow-sm">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-brand-secondary" stroke-width="2"></i>
+        </div>
+        <div>
+          <span class="text-xl font-bold tracking-tight text-white">Canine<span class="text-brand-primary">Care</span></span>
+          <p class="text-[9px] uppercase tracking-wider text-brand-primary font-semibold">Consola Profesional de Bienestar</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-6 text-sm text-white/80">
+        <span class="hidden md:flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-primary inline-block animate-pulse"></span>
+          Información Veterinaria Verificada
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal del Portal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col md:flex-row gap-6 overflow-hidden">
+    
+    <!-- Panel Lateral Izquierdo: Información y Guías Preventivas -->
+    <aside class="w-full md:w-[360px] flex flex-col gap-4 flex-none overflow-y-auto custom-scrollbar pr-1 hidden md:flex">
+      
+      <!-- Bloque de Fuentes de Confianza -->
+      <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm space-y-4">
+        <div class="flex items-center gap-2.5 text-brand-secondary font-bold text-sm uppercase tracking-wide border-b border-brand-tertiary pb-3">
+          <i data-lucide="book-open" class="w-4 h-4 text-brand-primary" stroke-width="2.5"></i>
+          Fuentes de Referencia
+        </div>
+        <p class="text-xs text-brand-neutral leading-relaxed">
+          Las orientaciones y respuestas de este asistente inteligente están basadas en manuales de medicina veterinaria preventiva de asociaciones caninas globales.
+        </p>
+        <div class="space-y-2.5 pt-1">
+          <div class="flex items-center gap-2 text-xs font-semibold text-brand-secondary bg-brand-tertiary/60 p-2.5 rounded-xl border border-gray-100">
+            <i data-lucide="bookmark-check" class="w-4 h-4 text-brand-primary"></i>
+            Asociaciones de Medicina Canina
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold text-brand-secondary bg-brand-tertiary/60 p-2.5 rounded-xl border border-gray-100">
+            <i data-lucide="bookmark-check" class="w-4 h-4 text-brand-primary"></i>
+            Manuales de Nutrición de Precisión
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque de Advertencia de Emergencias Médicas -->
+      <div class="bg-red-50 border border-red-200/60 p-5 rounded-2xl space-y-3">
+        <div class="flex items-center gap-2 text-red-800 font-bold text-sm">
+          <i data-lucide="heart-off" class="w-4 h-4 text-red-600" stroke-width="2.5"></i>
+          Señales de Alerta Crítica
+        </div>
+        <p class="text-xs text-red-700/90 leading-relaxed">
+          Si su compañero presenta letargo severo, encías pálidas, vómitos repetitivos, o dificultad extrema para respirar, no use el chat. Acuda inmediatamente a urgencias veterinarias físicas.
+        </p>
+      </div>
+
+      <!-- Bloque de Guía de Uso Rápido -->
+      <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-brand-neutral">Ejes de consulta sugeridos</h3>
+        <ul class="text-xs text-brand-secondary font-medium space-y-2">
+          <li class="flex items-center gap-2">
+            <i data-lucide="activity" class="w-3.5 h-3.5 text-brand-primary"></i>
+            Nivel de ejercicio idóneo por raza
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="apple" class="w-3.5 h-3.5 text-brand-primary"></i>
+            Ingredientes y alimentos dañinos
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-primary"></i>
+            Calendarios estándar de vacunación
+          </li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- Consola Interactiva del Chatbot (Eje Central) -->
+    <section class="flex-1 bg-white rounded-3xl border border-gray-200/80 shadow-lg flex flex-col overflow-hidden h-full">
+      
+      <!-- Cabecera Integrada del Chatbot -->
+      <div class="bg-brand-tertiary px-6 py-4 border-b border-gray-200/60 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-secondary flex items-center justify-center text-white relative">
+            <i data-lucide="heart-pulse" class="w-6 h-6 text-brand-primary" stroke-width="2"></i>
+            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-brand-primary border-2 border-brand-tertiary rounded-full" id="indicador-pulso"></span>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-brand-secondary tracking-wide">Asistente de Bienestar Canino</h2>
+            <div class="flex items-center gap-1.5 text-xs text-brand-neutral">
+              <span>Orientación en salud, nutrición e higiene</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-2">
+          <!-- Botón para vaciar la sesión actual -->
+          <button id="btn-limpiar" class="w-9 h-9 rounded-xl border border-gray-200 hover:bg-white flex items-center justify-center text-brand-neutral hover:text-brand-secondary transition-all" title="Limpiar Conversación">
+            <i data-lucide="trash-2" class="w-4.5 h-4.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Área Central de Mensajes de Conversación -->
+      <div id="mensajes-wrapper" class="flex-1 overflow-y-auto p-6 bg-[#FAFAF9] flex flex-col gap-4 custom-scrollbar">
+        
+        <!-- Saludo Inicial Bot -->
+        <div class="burbuja-contenedor bot flex items-start gap-3 max-w-[85%] self-start">
+          <div class="w-8 h-8 rounded-xl bg-brand-secondary flex items-center justify-center text-white shrink-0 shadow-sm">
+            <i data-lucide="heart-pulse" class="w-4 h-4 text-brand-primary"></i>
+          </div>
+          <div class="bg-white text-brand-secondary p-4 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed border border-gray-200/50">
+            <p class="font-bold text-[10px] uppercase tracking-wider text-brand-primary mb-1">Especialista Virtual</p>
+            Bienvenido al portal de orientación preventiva para el cuidado canino. Estoy capacitado para resolver consultas sobre nutrición, pautas físicas saludables, higiene básica o señales tempranas de alerta. ¿Qué tema o síntoma le gustaría analizar hoy?
+          </div>
+        </div>
+
+        <!-- Tarjetas de Acciones Rápidas -->
+        <div id="contenedor-sugerencias-rapidas" class="flex flex-wrap gap-2 pt-2">
+          <button onclick="enviarSugerenciaRapida('¿Qué alimentos cotidianos de consumo humano resultan altamente nocivos o tóxicos para un perro?')" class="sugerencia-btn text-xs bg-white hover:bg-brand-secondary hover:text-white text-brand-secondary px-3.5 py-2.5 rounded-xl border border-gray-200 shadow-sm transition-all flex items-center gap-2 font-medium">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+            Alimentos tóxicos
+          </button>
+          <button onclick="enviarSugerenciaRapida('¿Cuáles son los indicios conductuales o físicos de deshidratación en cachorros?')" class="sugerencia-btn text-xs bg-white hover:bg-brand-secondary hover:text-white text-brand-secondary px-3.5 py-2.5 rounded-xl border border-gray-200 shadow-sm transition-all flex items-center gap-2 font-medium">
+            <i data-lucide="droplet" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+            Detectar deshidratación
+          </button>
+          <button onclick="enviarSugerenciaRapida('¿Cómo puedo calcular el nivel diario de ejercicio para un perro según su rango de peso?')" class="sugerencia-btn text-xs bg-white hover:bg-brand-secondary hover:text-white text-brand-secondary px-3.5 py-2.5 rounded-xl border border-gray-200 shadow-sm transition-all flex items-center gap-2 font-medium">
+            <i data-lucide="activity-square" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+            Ejercicio por peso
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Barra de Entrada de Consultas -->
+      <form id="conversacion-formulario" class="p-4 bg-white border-t border-gray-100 flex items-center gap-3">
+        <div class="flex-1 bg-brand-tertiary border border-gray-200 rounded-2xl flex items-center px-4 py-2.5 focus-within:border-brand-primary focus-within:ring-2 focus-within:ring-brand-primary/10 transition-all">
+          <input 
+            type="text" 
+            id="consulta-input" 
+            placeholder="Describa su inquietud o consulte un síntoma..." 
+            class="w-full bg-transparent border-none text-sm text-brand-secondary focus:outline-none placeholder-brand-neutral font-medium"
+            autocomplete="off" 
+            required
+          >
+        </div>
+        <button 
+          type="submit" 
+          id="btn-enviar" 
+          class="w-12 h-12 bg-brand-primary hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-2xl flex items-center justify-center transition-all shadow-md shadow-brand-primary/20 shrink-0"
+          aria-label="Enviar consulta"
+        >
+          <i data-lucide="send-horizontal" class="w-5 h-5 text-brand-secondary"></i>
+        </button>
+      </form>
+
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================
+       CONFIGURACIÓN DEL WEBHOOK DE CONEXIÓN CON MAKE
+       ========================================================= */
+    // ✏️ EDITAR: Introducir aquí la dirección de enlace generada por su webhook en Make
+    const WEBHOOK_URL = "https://hook.us2.make.com/yq1tyx8xmiyxyupgw6tpoyuzosneldr8";
+
+    /* =========================================================
+       ELEMENTOS E INTERFACE DEL DOM
+       ========================================================= */
+    const mensajesWrapper = document.getElementById("mensajes-wrapper");
+    const conversacionFormulario = document.getElementById("conversacion-formulario");
+    const consultaInput = document.getElementById("consulta-input");
+    const btnEnviar = document.getElementById("btn-enviar");
+    const btnLimpiar = document.getElementById("btn-limpiar");
+    const sugerenciasRapidas = document.getElementById("contenedor-sugerencias-rapidas");
+
+    // Inicializar Iconografía de Lucide
+    lucide.createIcons();
+
+    /* =========================================================
+       ANIMACIONES Y MICROINTERACCIONES GSAP
+       ========================================================= */
+    
+    // Animación de pulso latente para el indicador de línea
+    gsap.to("#indicador-pulso", {
+      boxShadow: "0 0 0 6px rgba(16, 185, 129, 0)",
+      duration: 1.5,
+      repeat: -1,
+      ease: "power2.out"
+    });
+
+    // Animación de carga inicial para la barra lateral
+    gsap.from("aside > div", {
+      opacity: 0,
+      x: -20,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: "power2.out"
+    });
+
+    // Animación de carga inicial para el chatbot
+    gsap.from("section", {
+      opacity: 0,
+      y: 15,
+      duration: 0.8,
+      ease: "power3.out"
+    });
+
+    /* =========================================================
+       STREAMING_CHUNK: Funciones de Renderizado Dinámico
+       ========================================================= */
+
+    // Imprimir un nuevo mensaje en pantalla utilizando transiciones GSAP
+    function insertarMensajePantalla(texto, remitente) {
+      const contenedor = document.createElement("div");
+      contenedor.className = `burbuja-contenedor ${remitente} flex items-start gap-3 max-w-[85%] ${remitente === 'usuario' ? 'self-end flex-row-reverse' : 'self-start'}`;
+
+      let avatarHTML = "";
+      let burbujaEstilo = "";
+      let nombreRepresentativo = "";
+      let colorEtiqueta = "";
+
+      if (remitente === 'usuario') {
+        avatarHTML = `
+          <div class="w-8 h-8 rounded-xl bg-brand-primary flex items-center justify-center text-white shrink-0 shadow-sm border border-emerald-400/20">
+            <i data-lucide="user" class="w-4 h-4 text-brand-secondary"></i>
+          </div>
+        `;
+        burbujaEstilo = "bg-brand-primary text-brand-secondary p-4 rounded-2xl rounded-tr-none shadow-sm text-sm leading-relaxed font-medium";
+        nombreRepresentativo = "Tú";
+        colorEtiqueta = "text-brand-secondary/80";
+      } else if (remitente === 'bot') {
+        avatarHTML = `
+          <div class="w-8 h-8 rounded-xl bg-brand-secondary flex items-center justify-center text-white shrink-0 shadow-sm">
+            <i data-lucide="heart-pulse" class="w-4 h-4 text-brand-primary"></i>
+          </div>
+        `;
+        burbujaEstilo = "bg-white text-brand-secondary p-4 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed border border-gray-200/50";
+        nombreRepresentativo = "Especialista Virtual";
+        colorEtiqueta = "text-brand-primary";
+      } else { // Gestión de errores
+        avatarHTML = `
+          <div class="w-8 h-8 rounded-xl bg-red-100 flex items-center justify-center text-red-600 shrink-0 shadow-sm">
+            <i data-lucide="info" class="w-4 h-4"></i>
+          </div>
+        `;
+        burbujaEstilo = "bg-red-50 text-red-900 p-4 rounded-2xl rounded-tl-none shadow-sm text-xs leading-normal border border-red-100";
+        nombreRepresentativo = "Error de Sistema";
+        colorEtiqueta = "text-red-500";
+      }
+
+      contenedor.innerHTML = `
+        ${avatarHTML}
+        <div class="${burbujaEstilo}">
+          <p class="font-bold text-[10px] uppercase tracking-wide ${colorEtiqueta} mb-1">${nombreRepresentativo}</p>
+          <div class="contenido-texto whitespace-pre-wrap">${texto}</div>
+        </div>
+      `;
+
+      mensajesWrapper.appendChild(contenedor);
+      lucide.createIcons();
+      
+      // Auto-desplazamiento vertical adaptado
+      mensajesWrapper.scrollTo({
+        top: mensajesWrapper.scrollHeight,
+        behavior: 'smooth'
+      });
+
+      // Transición animada de aparición por mensaje
+      gsap.from(contenedor, {
+        y: 12,
+        opacity: 0,
+        scale: 0.97,
+        duration: 0.35,
+        ease: "back.out(1.5)"
+      });
+
+      return contenedor;
+    }
+
+    // Crear y mostrar indicador visual de escritura (Typing Indicator)
+    function mostrarAnimacionEscribiendo() {
+      const elementoDeEspera = document.createElement("div");
+      elementoDeEspera.id = "indicador-espera-bot";
+      elementoDeEspera.className = "flex items-start gap-3 max-w-[80%] self-start";
+      elementoDeEspera.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-brand-secondary flex items-center justify-center text-white shrink-0 shadow-sm">
+          <i data-lucide="heart-pulse" class="w-4 h-4 text-brand-primary"></i>
+        </div>
+        <div class="bg-white px-5 py-4 rounded-2xl rounded-tl-none shadow-sm border border-gray-200/50 flex items-center gap-1.5">
+          <span class="esfera-typing w-2 h-2 bg-brand-neutral rounded-full"></span>
+          <span class="esfera-typing w-2 h-2 bg-brand-neutral rounded-full"></span>
+          <span class="esfera-typing w-2 h-2 bg-brand-neutral rounded-full"></span>
+        </div>
+      `;
+
+      mensajesWrapper.appendChild(elementoDeEspera);
+      lucide.createIcons();
+      mensajesWrapper.scrollTop = mensajesWrapper.scrollHeight;
+
+      // Animar las esferas de carga con GSAP
+      gsap.to(elementoDeEspera.querySelectorAll(".esfera-typing"), {
+        y: -4,
+        opacity: 0.2,
+        duration: 0.5,
+        stagger: 0.15,
+        repeat: -1,
+        yoyo: true,
+        ease: "power1.inOut"
+      });
+
+      return elementoDeEspera;
+    }
+
+    // Eliminar el indicador visual de escritura
+    function borrarAnimacionEscribiendo() {
+      const cargador = document.getElementById("indicador-espera-bot");
+      if (cargador) {
+        cargador.remove();
+      }
+    }
+
+    /* =========================================================
+       STREAMING_CHUNK: Conexión del Formulario y Webhook
+       ========================================================= */
+
+    // Capturar y procesar evento del formulario
+    conversacionFormulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const consultaUsuario = consultaInput.value.trim();
+      if (!consultaUsuario) return;
+
+      // Restricción de entrada temporal mientras procesa
+      consultaInput.value = "";
+      btnEnviar.disabled = true;
+      consultaInput.disabled = true;
+
+      // Desvanecer el panel de atajos si se encuentra presente
+      if (sugerenciasRapidas) {
+        gsap.to(sugerenciasRapidas, {
+          height: 0,
+          opacity: 0,
+          duration: 0.3,
+          onComplete: () => sugerenciasRapidas.remove()
+        });
+      }
+
+      // Renderizar mensaje del usuario
+      insertarMensajePantalla(consultaUsuario, "usuario");
+
+      // Levantar estado de procesamiento del asistente
+      const cargandoRef = mostrarAnimacionEscribiendo();
+
+      try {
+        // Ejecutar petición hacia el webhook de Make
+        const peticion = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mensaje: consultaUsuario })
+        });
+
+        if (!peticion.ok) {
+          throw new Error("Estado de conexión defectuoso: " + peticion.status);
+        }
+
+        const respuestaTexto = await peticion.text();
+
+        // Remover indicador de carga e imprimir respuesta del bot
+        borrarAnimacionEscribiendo();
+        insertarMensajePantalla(respuestaTexto, "bot");
+
+      } catch (error) {
+        borrarAnimacionEscribiendo();
+        insertarMensajePantalla(
+          "No ha sido posible entablar comunicación con el motor de respuestas. Por favor, asegúrese de configurar correctamente el webhook en Make y mantenga activo el escenario. Detalles adicionales: " + error.message,
+          "sistema"
+        );
+      } finally {
+        // Rehabilitar interfaz
+        btnEnviar.disabled = false;
+        consultaInput.disabled = false;
+        consultaInput.focus();
+      }
+    });
+
+    // Lanzar sugerencias rápidas desde el panel de botones
+    function enviarSugerenciaRapida(textoPregunta) {
+      consultaInput.value = textoPregunta;
+      conversacionFormulario.dispatchEvent(new Event('submit'));
+    }
+
+    // Vaciar consola y reiniciar panel inicial
+    btnLimpiar.addEventListener("click", () => {
+      const elementosBurbujas = mensajesWrapper.querySelectorAll(".burbuja-contenedor, #contenedor-sugerencias-rapidas");
+      
+      gsap.to(elementosBurbujas, {
+        opacity: 0,
+        y: -10,
+        duration: 0.3,
+        stagger: 0.04,
+        onComplete: () => {
+          mensajesWrapper.innerHTML = `
+            <div class="burbuja-contenedor bot flex items-start gap-3 max-w-[85%] self-start">
+              <div class="w-8 h-8 rounded-xl bg-brand-secondary flex items-center justify-center text-white shrink-0 shadow-sm">
+                <i data-lucide="heart-pulse" class="w-4 h-4 text-brand-primary"></i>
+              </div>
+              <div class="bg-white text-brand-secondary p-4 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed border border-gray-200/50">
+                <p class="font-bold text-[10px] uppercase tracking-wider text-brand-primary mb-1">Especialista Virtual</p>
+                La sesión de consulta ha sido reiniciada. ¿En qué puedo orientarle nuevamente sobre el bienestar de su mascota?
+              </div>
+            </div>
+            
+            <div id="contenedor-sugerencias-rapidas" class="flex flex-wrap gap-2 pt-2">
+              <button onclick="enviarSugerenciaRapida('¿Qué alimentos cotidianos de consumo humano resultan altamente nocivos o tóxicos para un perro?')" class="sugerencia-btn text-xs bg-white hover:bg-brand-secondary hover:text-white text-brand-secondary px-3.5 py-2.5 rounded-xl border border-gray-200 shadow-sm transition-all flex items-center gap-2 font-medium">
+                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+                Alimentos tóxicos
+              </button>
+              <button onclick="enviarSugerenciaRapida('¿Cuáles son los indicios conductuales o físicos de deshidratación en cachorros?')" class="sugerencia-btn text-xs bg-white hover:bg-brand-secondary hover:text-white text-brand-secondary px-3.5 py-2.5 rounded-xl border border-gray-200 shadow-sm transition-all flex items-center gap-2 font-medium">
+                <i data-lucide="droplet" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+                Detectar deshidratación
+              </button>
+              <button onclick="enviarSugerenciaRapida('¿Cómo puedo calcular el nivel diario de ejercicio para un perro según su rango de peso?')" class="sugerencia-btn text-xs bg-white hover:bg-brand-secondary hover:text-white text-brand-secondary px-3.5 py-2.5 rounded-xl border border-gray-200 shadow-sm transition-all flex items-center gap-2 font-medium">
+                <i data-lucide="activity-square" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+                Ejercicio por peso
+              </button>
+            </div>
+          `;
+          lucide.createIcons();
+          
+          // Animación de entrada suave para el reinicio
+          gsap.from(mensajesWrapper.querySelectorAll(".burbuja-contenedor, .sugerencia-btn"), {
+            y: 8,
+            opacity: 0,
+            duration: 0.35,
+            stagger: 0.05
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
